@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Attendance</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">FA</div>
+        <div class="title">FaceTrack</div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-target="dashboard">Dashboard</button>
+        <button class="nav-link" data-target="face-attendance">Face Attendance</button>
+        <button class="nav-link" data-target="live-register">Live Face Register</button>
+        <button class="nav-link" data-target="student-details">Student Details</button>
+      </nav>
+      <div class="foot-note">HTML · CSS · JavaScript · JSON</div>
+    </aside>
+
+    <main class="content">
+      <!-- Dashboard -->
+      <section id="dashboard" class="view visible">
+        <header class="section-header">
+          <h2>Dashboard</h2>
+          <div id="modelStatus" class="badge muted">Models: not loaded</div>
+          <button id="testCamera" class="btn" style="margin-left: 10px;">Test Camera</button>
+          <button id="testModels" class="btn" style="margin-left: 10px;">Test Models</button>
+        </header>
+        
+        <div class="dashboard-grid">
+          <div class="cards">
+            <div class="card">
+              <div class="card-label">Present</div>
+              <div id="presentCount" class="card-value">0</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Absent</div>
+              <div id="absentCount" class="card-value">0</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Total Students</div>
+              <div id="totalCount" class="card-value">0</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-title">Attendance Today</div>
+            <canvas id="attendanceChart" width="380" height="260"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Face Attendance -->
+      <section id="face-attendance" class="view">
+        <header class="section-header">
+          <h2>Face Attendance</h2>
+          <div class="actions">
+            <button id="startAttendance" class="btn primary">Start Camera</button>
+            <button id="stopAttendance" class="btn">Stop</button>
+          </div>
+        </header>
+        <div class="video-grid">
+          <div class="video-box">
+            <video id="attendanceVideo" autoplay muted playsinline></video>
+            <canvas id="attendanceOverlay"></canvas>
+          </div>
+          <div class="status-box">
+            <div class="status-line">
+              <span class="label">Status:</span>
+              <span id="attendanceStatus">Idle</span>
+            </div>
+            <div class="status-line">
+              <span class="label">Detected:</span>
+              <span id="attendanceDetected">—</span>
+            </div>
+          </div>
+        </div>
+        <p class="hint">If no face is detected, you'll see: "No face detected, try again".</p>
+      </section>
+
+      <!-- Live Face Register -->
+      <section id="live-register" class="view">
+        <header class="section-header">
+          <h2>Live Face Register</h2>
+          <div class="actions">
+            <button id="startRegister" class="btn primary">Start Camera</button>
+            <button id="stopRegister" class="btn">Stop</button>
+          </div>
+        </header>
+        <div class="video-grid">
+          <div class="video-box">
+            <video id="registerVideo" autoplay muted playsinline></video>
+            <canvas id="registerOverlay"></canvas>
+          </div>
+          <form id="registerForm" class="form">
+            <div class="form-row">
+              <label for="studentName">Student Name</label>
+              <input type="text" id="studentName" placeholder="e.g. Alice Johnson" required />
+            </div>
+            <div class="form-row">
+              <label for="registerNumber">Register Number</label>
+              <input type="text" id="registerNumber" placeholder="e.g. REG1001" required />
+            </div>
+            <div class="form-row">
+              <label for="classSection">Class/Section</label>
+              <input type="text" id="classSection" placeholder="e.g. CS-A" required />
+            </div>
+            <div class="form-row">
+              <button id="saveEmbedding" class="btn primary" type="submit">Detect &amp; Save</button>
+            </div>
+            <p id="registerStatus" class="hint">Camera idle</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Student Details -->
+      <section id="student-details" class="view">
+        <header class="section-header">
+          <h2>Student Details</h2>
+        </header>
+        <div class="table-wrap">
+          <table class="table" id="studentsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Register Number</th>
+                <th>Class</th>
+                <th>Attendance %</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for history -->
+  <div id="historyModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Attendance History</h3>
+        <button id="closeModal" class="btn icon">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="app.js"></script>
+  <noscript>You need JavaScript enabled to run this app.</noscript>
+  
+</body>
+</html>
+
+
